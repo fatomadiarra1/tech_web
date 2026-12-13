@@ -8,35 +8,60 @@ export function ProjectSlider() {
   const track = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
   const [openId, setOpenId] = useState<string | null>(null)
+  const target = useRef(0) // index visé (source de vérité pour les flèches)
+  const programmatic = useRef(false) // vrai pendant un défilement lancé par les boutons
+  const timer = useRef<number | undefined>(undefined)
   const n = projects.length
 
-  const goTo = useCallback((i: number) => {
-    const el = track.current?.children[i] as HTMLElement | undefined
-    el?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' })
+  /** Index de la carte dont le centre est le plus proche du centre du conteneur (mesures relatives au conteneur). */
+  const closest = useCallback(() => {
+    const el = track.current
+    if (!el) return 0
+    const t = el.getBoundingClientRect()
+    const mid = t.left + t.width / 2
+    let best = 0, d = Infinity
+    Array.from(el.children).forEach((c, i) => {
+      const r = c.getBoundingClientRect()
+      const dist = Math.abs(r.left + r.width / 2 - mid)
+      if (dist < d) { d = dist; best = i }
+    })
+    return best
   }, [])
-  const next = () => goTo((active + 1) % n) // boucle
-  const prev = () => goTo((active - 1 + n) % n)
 
-  // Carte active = la plus proche du centre du conteneur
+  const goTo = useCallback((i: number) => {
+    const el = track.current
+    const card = el?.children[i]
+    if (!el || !card) return
+    const t = el.getBoundingClientRect()
+    const c = card.getBoundingClientRect()
+    const left = el.scrollLeft + (c.left + c.width / 2) - (t.left + t.width / 2)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    programmatic.current = true
+    target.current = i
+    setActive(i)
+    el.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' })
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => { programmatic.current = false }, 700)
+  }, [])
+
+  const next = () => goTo((target.current + 1) % n) // boucle
+  const prev = () => goTo((target.current - 1 + n) % n)
+
+  // Défilement manuel (doigt, molette, clavier) : met à jour la carte active
   useEffect(() => {
     const el = track.current
     if (!el) return
     let raf = 0
-    const compute = () => {
-      const mid = el.scrollLeft + el.clientWidth / 2
-      let best = 0, d = Infinity
-      Array.from(el.children).forEach((c, i) => {
-        const h = c as HTMLElement
-        const dist = Math.abs(h.offsetLeft + h.offsetWidth / 2 - mid)
-        if (dist < d) { d = dist; best = i }
-      })
-      setActive(best)
+    const sync = () => { const b = closest(); target.current = b; setActive(b) }
+    const on = () => {
+      if (programmatic.current) return
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(sync)
     }
-    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(compute) }
     el.addEventListener('scroll', on, { passive: true })
-    compute()
-    return () => { el.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
-  }, [])
+    sync()
+    return () => { el.removeEventListener('scroll', on); cancelAnimationFrame(raf); window.clearTimeout(timer.current) }
+  }, [closest])
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); next() }
