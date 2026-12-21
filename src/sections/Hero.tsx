@@ -12,11 +12,11 @@ export function Hero() {
     <section className="bg-tech relative flex min-h-[100svh] items-center pb-16 pt-28" aria-labelledby="hero-title">
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
         <div>
-          <motion.p {...item(0.1)} className="text-sm font-medium text-cyan-glow">Technicien informatique · Bamako, Mali</motion.p>
+          <motion.p {...item(0.1)} className="text-sm font-medium text-cyan-glow">Réseaux & télécommunications · Bamako, Mali</motion.p>
           <motion.h1 {...item(0.2)} id="hero-title" className="mt-4 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
             <span className="text-gradient">FATOMA</span> DIARRA
           </motion.h1>
-          <motion.p {...item(0.35)} className="mt-4 text-lg font-semibold text-slate-200 sm:text-xl">Support IT, Systèmes &amp; Réseaux</motion.p>
+          <motion.p {...item(0.35)} className="mt-4 text-lg font-semibold text-slate-200 sm:text-xl">Réseaux &amp; Télécommunications | Systèmes &amp; Cybersécurité</motion.p>
           <motion.p {...item(0.5)} className="mt-5 max-w-xl leading-relaxed text-mist">{profile.intro}</motion.p>
           <motion.p {...item(0.6)} className="mt-4 max-w-xl border-l-2 border-cyan-glow/60 pl-4 text-sm italic text-slate-300">« {profile.slogan} »</motion.p>
           <motion.div {...item(0.75)} className="mt-8 flex flex-wrap gap-3">

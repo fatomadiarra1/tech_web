@@ -34,7 +34,7 @@ Dans *Settings → Code security* : activez Dependabot alerts, Secret scanning e
 
 ## Vercel
 1. vercel.com → *Add New… → Project* → importez le dépôt (preset Vite détecté ; build `npm run build`, sortie `dist`).
-2. *Settings → Environment Variables* (jamais préfixées `VITE_`), pour Production, Preview et Development : `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `ALLOWED_ORIGINS` (ex. `https://fatomadiarra.vercel.app`, plus le domaine personnalisé éventuel).
+2. *Settings → Environment Variables* (jamais préfixées `VITE_`), pour Production, Preview et Development : `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `ALLOWED_ORIGINS` (ex. `https://fatomadiarra-one.vercel.app`, plus le domaine personnalisé éventuel).
 3. Créez un compte gratuit sur resend.com pour obtenir `RESEND_API_KEY`.
 4. *Deploy*. Chaque `git push` sur `main` redéploie.
 

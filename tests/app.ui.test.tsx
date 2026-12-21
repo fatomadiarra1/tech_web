@@ -19,7 +19,7 @@ describe('Accueil', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/FATOMA\s*DIARRA/)
     for (const id of ['apropos', 'competences', 'projets', 'experience', 'formation', 'contact']) expect(document.getElementById(id), id).toBeTruthy()
     expect(screen.getAllByText(/TELECEL-MALI/).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/Master 1/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Licence/).length).toBeGreaterThan(0)
     expect(screen.getByText(/JNC/)).toBeTruthy()
     expect(errors).toEqual([])
   })
@@ -66,7 +66,7 @@ describe('Pages projet', () => {
   it.each(['active-directory-apache', 'infrastructure-voip-asterisk', 'segmentation-reseau-vlan', 'pfsense-snort'])('/projets/%s', async (slug) => {
     mount(`/projets/${slug}`)
     await screen.findByRole('heading', { level: 1 })
-    for (const h of ['Présentation', 'Objectifs', 'Architecture générale', 'Technologies utilisées', 'Travaux réalisés', 'Captures d’écran', 'Résultats et enseignements']) expect(screen.getByRole('heading', { name: h })).toBeTruthy()
+    for (const h of ['Présentation', 'Objectifs', 'Architecture générale', 'Technologies utilisées', 'Travaux pratiques et démarche', 'Captures d’écran', 'Résultats et enseignements']) expect(screen.getByRole('heading', { name: h })).toBeTruthy()
     expect(screen.queryByText(/GitHub/)).toBeNull() // aucun lien GitHub inventé
   })
   it('slug inconnu => retour à l’accueil', async () => {

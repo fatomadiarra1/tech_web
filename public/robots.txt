@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://fatomadiarra.vercel.app/sitemap.xml
+Sitemap: https://fatomadiarra-one.vercel.app/sitemap.xml

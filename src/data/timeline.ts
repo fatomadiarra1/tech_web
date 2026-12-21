@@ -12,7 +12,6 @@ export const experiences: Experience[] = [
 
 export interface Credential { title: string; org: string; period: string; kind: 'formation' | 'certification'; current?: boolean }
 export const formations: Credential[] = [
-  { title: 'Master 1 – Maintenance des Réseaux et Télécommunications', org: 'CEFIB, Bamako', period: 'En cours', kind: 'formation', current: true },
   { title: 'Licence – Maintenance des Réseaux et Télécommunications', org: 'CEFIB', period: '2024', kind: 'formation' },
   { title: 'DUT – Maintenance des Réseaux et Télécommunications', org: 'CEFIB', period: '2023', kind: 'formation' },
 ]

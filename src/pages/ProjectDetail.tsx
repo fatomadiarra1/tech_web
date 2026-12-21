@@ -15,8 +15,8 @@ export default function ProjectDetail() {
   const { slug } = useParams()
   const p = projects.find((x) => x.slug === slug)
   useEffect(() => {
-    if (p) document.title = `${p.title} | Fatoma Diarra`
-    return () => { document.title = 'Fatoma Diarra | Technicien informatique – Support IT, Systèmes & Réseaux' }
+    if (p) document.title = `${p.title} | Fatoma Diarra – Réseaux & Télécommunications`
+    return () => { document.title = 'Fatoma Diarra | Réseaux & Télécommunications – Systèmes & Cybersécurité' }
   }, [p])
   if (!p) return <Navigate to="/" replace />
   return (
@@ -32,7 +32,7 @@ export default function ProjectDetail() {
           <Block title="Objectifs"><List items={p.objectives} /></Block>
           <Block title="Architecture générale"><ArchDiagram nodes={p.architecture} /><p className="mt-3 text-xs text-mist">Schéma de principe indicatif.</p></Block>
           <Block title="Technologies utilisées"><List items={p.tech} /></Block>
-          <Block title="Travaux réalisés"><List items={p.work} /></Block>
+          <Block title="Travaux pratiques et démarche"><List items={p.work} /><p className="mt-4 text-sm text-mist">Cette fiche décrit un travail de formation ou de laboratoire. Les captures, configurations détaillées et résultats mesurés seront ajoutés lorsqu’ils seront disponibles.</p></Block>
           <Block title="Captures d’écran">
             {p.screenshots.length ? (
               <div className="grid gap-4 sm:grid-cols-2">{p.screenshots.map((s) => <img key={s} src={s} alt={`Capture d'écran – ${p.title}`} loading="lazy" decoding="async" className="rounded-xl border border-white/10" />)}</div>
